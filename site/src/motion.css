@@ -1,0 +1,178 @@
+/* Midnight Atelier: continuous, low-amplitude motion on decorative layers.
+   Leave reading, controls, chart values, image framing and Telegram UI stable.
+   Entrance animations still run; independent translate/rotate/scale channels
+   keep the loops from overriding their transforms. */
+.motion-toggle {
+  flex:0 0 auto; display:flex; align-items:center; justify-content:space-between;
+  gap:12px; min-height:44px; padding:9px 13px; border-radius:12px;
+  border:1px solid var(--edge); background:var(--material); text-align:left;
+  color:var(--scene-ink); font-size:12px; font-weight:600;
+}
+.motion-toggle strong {color:var(--champagne); font-size:11px}
+.motion-toggle[aria-pressed=true] {border-color:#f3cf9b65}
+.story-background {overflow:hidden}
+.atelier-light {
+  position:absolute; inset:-12%; pointer-events:none;
+  background:radial-gradient(ellipse at 29% 26%,#c2a4e92c,transparent 58%),
+             radial-gradient(ellipse at 65% 51%,#eac29118,transparent 44%);
+  opacity:.46;
+}
+.atelier-light-secondary {
+  background:radial-gradient(ellipse at 76% 76%,#b8a2ff22,transparent 54%);
+  opacity:.5;
+}
+.a4-quotes,.a4-postcard {position:relative;isolation:isolate}
+.a4-quotes::before,.a4-postcard::before {
+  content:"";position:absolute;inset:4% 5%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse closest-side at 50% 50%,#d1b3fa30 0%,#d1b3fa1a 56%,transparent 100%);
+  opacity:.65;
+}
+.a4-postcard::before {
+  background:radial-gradient(ellipse closest-side at 50% 50%,#f3cf9b38 0%,#b8a2ff24 55%,transparent 100%);
+}
+@keyframes atelier-light-drift {
+  0%,100% {transform:translate(-5%,-3%) scale(1.02);opacity:.45}
+  50% {transform:translate(7%,6%) scale(1.16);opacity:1}
+}
+@keyframes atelier-light-return {
+  0%,100% {transform:translate(6%,4%) scale(1.05);opacity:.38}
+  50% {transform:translate(-8%,-6%) scale(1.18);opacity:.85}
+}
+@keyframes atelier-object-float {
+  0%,100% {translate:0 0;rotate:0deg}
+  50% {translate:0 -7px;rotate:-1.6deg}
+}
+@keyframes atelier-glass-float {
+  0%,100% {translate:0 0;rotate:0deg}
+  50% {translate:0 -5px;rotate:1.6deg}
+}
+@keyframes atelier-small-float {
+  0%,100% {translate:0 0}
+  50% {translate:0 -4px}
+}
+@keyframes atelier-shadow-breathe {
+  0%,100% {scale:1;opacity:.5}
+  50% {scale:.88;opacity:.28}
+}
+@keyframes atelier-clock-sweep {from{rotate:0deg}to{rotate:360deg}}
+@keyframes atelier-ring-tilt {
+  0%,100% {transform:rotateX(30deg) rotateY(-12deg);opacity:.7}
+  50% {transform:rotateX(38deg) rotateY(-7deg);opacity:1}
+}
+@keyframes atelier-sheen {
+  0%,15% {background-position:0% 50%}
+  65%,100% {background-position:100% 50%}
+}
+@keyframes atelier-heartbeat {
+  0%,100% {scale:1}
+  38% {scale:1.09}
+  55% {scale:1}
+  68% {scale:1.045}
+}
+@keyframes atelier-halo {0%,100%{opacity:.42}50%{opacity:1}}
+@keyframes atelier-orbit {from{rotate:0deg}to{rotate:360deg}}
+@keyframes atelier-sticker-float {
+  0%,100% {translate:0 0;scale:.98}
+  50% {translate:0 -3px;scale:.94}
+}
+@keyframes atelier-glint {
+  0%,100% {opacity:.55}
+  50% {opacity:1}
+}
+@keyframes atelier-question {
+  0%,100% {translate:0 0;rotate:-5deg}
+  50% {translate:0 -9px;rotate:3deg}
+}
+@keyframes atelier-photo-halo {
+  0%,100% {opacity:.44;transform:scale(.97)}
+  50% {opacity:1;transform:scale(1.04)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .recap-app:not(.motion-paused) .atelier-light {animation:atelier-light-drift 12s ease-in-out infinite}
+  .recap-app:not(.motion-paused) .atelier-light-secondary {animation:atelier-light-return 16s ease-in-out infinite}
+  /* 01/02: physical keepsakes hover without moving the CTA or statistics. */
+  .recap-app:not(.motion-paused) .a1-envelope-assembly {
+    animation:a1-arrive .85s var(--ease) both,atelier-object-float 5.2s ease-in-out 1s infinite;
+  }
+  .recap-app:not(.motion-paused) .a1-year-plate {
+    animation:a1-arrive .8s var(--ease) both,atelier-glass-float 6.4s ease-in-out .9s infinite;
+  }
+  /* 03: independent glass layers, fixed foreground number. */
+  .recap-app:not(.motion-paused) .a1-glass-back {
+    animation:a1-glass-in .75s var(--ease) both,atelier-glass-float 5.8s ease-in-out .8s infinite;
+  }
+  .recap-app:not(.motion-paused) .a1-message-glass {animation:atelier-small-float 7s ease-in-out .8s infinite}
+  /* 04: the existing actual Three.js sculpture keeps its own render loop. */
+  .recap-app:not(.motion-paused) .a1-ribbon-view::before {animation:atelier-shadow-breathe 5.5s ease-in-out infinite}
+  /* 05: a reflection travels around the outer rim, not the data ticks. */
+  .recap-app:not(.motion-paused) .clock-sweep {transform-origin:160px 160px;animation:atelier-clock-sweep 11s linear infinite}
+  /* 06: preserve the corrected inner framing; no Z rotation of the ring. */
+  .recap-app:not(.motion-paused) .peak-sculpture {animation:atelier-small-float 6.6s ease-in-out infinite}
+  .recap-app:not(.motion-paused) .peak-ring {animation:atelier-ring-tilt 8s ease-in-out infinite}
+  /* 07: moving light on the cast letters; rankings and counters do not move. */
+  .recap-app:not(.motion-paused) .word-rays {
+    background:radial-gradient(ellipse at 30% 16%,#f3cf9b20,transparent 70%),
+               linear-gradient(115deg,transparent 25%,#d7c2ff20 45%,transparent 65%);
+    background-size:100% 100%,260% 100%;animation:atelier-sheen 8s ease-in-out infinite alternate;
+  }
+  .recap-app:not(.motion-paused) .word-main strong {animation:atelier-small-float 5s ease-in-out .8s infinite}
+  /* 08: the capsule floats in its bounded window in both states. */
+  .recap-app:not(.motion-paused) .emoji-capsule {
+    animation:capsuleDrop .64s var(--ease) both,atelier-object-float 4.8s ease-in-out .7s infinite;
+  }
+  .recap-app:not(.motion-paused) .emoji-machine.revealed .emoji-capsule {
+    animation:capsuleOpen .62s var(--ease) both,atelier-glass-float 4.8s ease-in-out .7s infinite;
+  }
+  .recap-app:not(.motion-paused) .emoji-reveal .reaction-heart {animation:atelier-heartbeat 2.8s ease-in-out .55s infinite}
+  .recap-app:not(.motion-paused) .emoji-orbit {animation:atelier-halo 5s ease-in-out infinite}
+  .recap-app:not(.motion-paused) .machine-dot {animation:atelier-glint 2.8s ease-in-out infinite}
+  /* 09: rotate the showcase ornaments, not the navigation or card positions. */
+  .recap-app:not(.motion-paused) .a3-display-orbit {animation:atelier-orbit 23s linear infinite}
+  .recap-app:not(.motion-paused) .a3-sticker-card.is-selected .a3-sticker-face img,
+  .recap-app:not(.motion-paused) .a3-sticker-card.is-selected .a3-sticker-emoji {
+    animation:atelier-sticker-float 4.6s ease-in-out infinite;
+  }
+  /* 10: no competing transforms on the virtualized reels. */
+  .recap-app:not(.motion-paused) .a3-film-live {animation:atelier-glint 2s ease-in-out infinite}
+  /* 11: the actual photo remains still, entirely visible; light travels on the mat. */
+  .recap-app:not(.motion-paused) .a3-album-hero::before {
+    content:"";position:absolute;inset:2px;pointer-events:none;border-radius:6px;
+    background:linear-gradient(115deg,transparent 20%,#f3cf9b24 45%,transparent 65%);
+    background-size:250% 100%;animation:atelier-sheen 7s ease-in-out infinite alternate;
+  }
+  .recap-app:not(.motion-paused) .a3-album-corners i {animation:atelier-glint 3.6s ease-in-out infinite}
+  .recap-app:not(.motion-paused) .a3-album-corners i:nth-child(even) {animation-delay:-1.8s}
+  /* 12: animated emboss behind the stable question and choices. */
+  .recap-app:not(.motion-paused) .a3-quiz-question-mark {animation:atelier-question 6s ease-in-out infinite}
+  .recap-app:not(.motion-paused) .a3-quiz-question::before {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(115deg,transparent 20%,#b8a2ff16 45%,transparent 70%);
+    background-size:260% 100%;animation:atelier-sheen 8s ease-in-out infinite alternate;
+  }
+  /* 13: the selected bar catches light; its data-defined height is never animated in the loop. */
+  .recap-app:not(.motion-paused) .a4-month-on .a4-month-bar {position:relative;overflow:hidden}
+  .recap-app:not(.motion-paused) .a4-month-on .a4-month-bar::after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(160deg,transparent 20%,#fff5df88 43%,transparent 65%);
+    background-size:100% 250%;animation:atelier-column-glint 5s ease-in-out infinite;
+  }
+  .recap-app:not(.motion-paused) .a4-month-star {animation:atelier-glint 3s ease-in-out infinite}
+  /* 14: animate only the surrounding atelier light, never the reconstructed chat. */
+  .recap-app:not(.motion-paused) .a4-quotes::before {animation:atelier-photo-halo 7s ease-in-out infinite}
+  /* 15: the seal and threads breathe until the letter is opened. */
+  .recap-app:not(.motion-paused) .a4-thread-art {animation:atelier-small-float 5.4s ease-in-out 1.6s infinite}
+  .recap-app:not(.motion-paused) .a4-letter .a4-thread-seal {
+    animation:a4-seal-in .75s .9s both,atelier-heartbeat 4.8s ease-in-out 1.7s infinite;
+  }
+  /* 16: the exported canvas stays byte-for-byte identical; light is outside it. */
+  .recap-app:not(.motion-paused) .a4-postcard::before {animation:atelier-photo-halo 6.8s ease-in-out infinite}
+}
+@keyframes atelier-column-glint {
+  0%,100%{background-position:0 0;opacity:.4}
+  50%{background-position:0 100%;opacity:.85}
+}
+/* An explicit user setting in the story menu supplements the OS preference. */
+.recap-app.motion-paused *, .recap-app.motion-paused *::before, .recap-app.motion-paused *::after {
+  animation-duration:.01ms!important;animation-delay:0ms!important;
+  animation-iteration-count:1!important;transition-duration:.01ms!important;
+}

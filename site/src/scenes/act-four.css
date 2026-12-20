@@ -1,0 +1,156 @@
+﻿/* Act IV — Midnight Atelier. The Telegram viewport retains its own native palette. */
+.act-four .scene-art { min-height:0; min-width:0; }
+.act-four button { font:inherit; cursor:pointer; }
+.act-four button:disabled { cursor:default; opacity:.43; }
+.act-four button:focus-visible,.act-four textarea:focus-visible,.a4-chat-messages:focus-visible,.a4-letter-reader:focus-visible { outline:2px solid var(--champagne,#f3cf9b); outline-offset:2px; }
+.a4-timeline,.a4-quotes,.a4-letter,.a4-postcard { box-sizing:border-box; width:100%; max-width:100%; height:100%; min-height:0; }
+
+/* 13: cast glass columns, with the selected month in champagne metal. */
+.a4-timeline { display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; align-items:stretch; gap:clamp(6px,1.8cqh,12px); padding:clamp(10px,4cqw,20px); border:1px solid var(--edge,#ffffff20); background:linear-gradient(145deg,#2c2338 0%,var(--surface,#20182d) 46%,#171321 100%); color:#f7efe5; border-radius:20px; box-shadow:inset 0 1px 0 #f7efe512,0 12px 24px #08061050; }
+.a4-month-summary { position:relative; display:grid; grid-template-columns:1fr; gap:3px; justify-items:start; min-width:0; }
+.a4-eyebrow { color:var(--champagne,#f3cf9b); text-transform:uppercase; font-size:clamp(10px,2.5cqw,12px); letter-spacing:.12em; font-weight:700; }
+.a4-month-summary strong { font-size:clamp(40px,16cqw,76px); font-weight:780; line-height:1; letter-spacing:-.045em; font-variant-numeric:tabular-nums; color:#f7efe5; }
+.a4-month-summary small { font-size:12px; color:var(--muted,#b9aebe); }
+.a4-peak { display:inline-flex; gap:4px; align-items:center; color:var(--champagne,#f3cf9b); font-size:10px; font-weight:650; }
+.a4-month-summary .a4-peak { position:absolute; right:0; top:0; max-width:46%; text-align:right; line-height:1.15; }
+.a4-month-picker { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; gap:6px; min-width:0; align-items:stretch; }
+.a4-month-picker button,.a4-month-picker select { box-sizing:border-box; min-height:44px; min-width:0; border:1px solid var(--edge,#ffffff20); border-radius:9px; background:#171321; color:#f7efe5; font:inherit; font-size:13px; font-weight:650; }
+.a4-month-picker button { display:grid; place-items:center; padding:0; }
+.a4-month-picker select { width:100%; padding:0 10px; cursor:pointer; color-scheme:dark; }
+.a4-month-picker select:focus-visible { outline:2px solid var(--champagne,#f3cf9b); outline-offset:2px; }
+.a4-month-plot { min-height:0; display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px; padding-top:6px; position:relative; }
+.a4-plot-grid { display:flex; flex-direction:column; justify-content:space-between; padding:0 2px 25px 0; text-align:right; color:var(--muted,#b9aebe); font-size:clamp(9px,2.5cqw,11px); font-weight:600; }
+.a4-month-columns { position:relative; display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:2px; min-height:0; }
+.a4-month-columns::before { content:''; position:absolute; inset:0 0 24px; pointer-events:none; background:repeating-linear-gradient(to bottom,#f7efe516 0 1px,transparent 1px 50%); border-bottom:1px solid #f7efe52b; }
+.a4-month-column { display:grid; grid-template-rows:minmax(0,1fr) 24px; min-height:0; min-width:0; padding:0; border:0; border-radius:7px; background:transparent; color:var(--muted,#b9aebe); position:relative; }
+.a4-month-track { display:flex; align-items:flex-end; justify-content:center; min-height:0; position:relative; padding:0 2px; }
+.a4-month-bar { display:block; height:var(--bar-height); width:100%; min-width:0; max-width:25px; border-radius:5px 5px 2px 2px; background:linear-gradient(90deg,#76658f 0%,#b1a1d6 23%,#8c7aab 51%,#55476c 100%); border:1px solid #cbb8ef45; box-shadow:inset 0 1px 1px #e6d9fc45,2px 2px 5px #09061040; transform-origin:bottom; }
+.a4-month-column.a4-month-on .a4-month-bar { background:linear-gradient(90deg,#b38d66,#f3cf9b 27%,#d1ab83 58%,#8d6a53); border-color:#f3cf9b88; box-shadow:inset 0 1px 1px #fff4e8,2px 3px 6px #09061055; }
+.a4-month-column.a4-month-partial .a4-month-bar { background:repeating-linear-gradient(135deg,#9d667c 0 2px,#e6a3b7 2px 5px); border:1px dashed #eb8eaa; }
+.a4-month-column.a4-month-partial .a4-month-track { background:#eb8eaa0b; border-left:1px dashed #eb8eaa48; }
+.a4-month-label { display:flex; justify-content:center; align-items:center; font-size:clamp(9px,2.6cqw,12px); letter-spacing:-.05em; font-weight:650; white-space:nowrap; }
+.a4-month-label sup { color:var(--rose,#eb8eaa); font-size:8px; align-self:flex-start; margin-top:3px; }
+.a4-month-on .a4-month-label { color:#171321; border-radius:5px; background:var(--champagne,#f3cf9b); font-weight:750; }
+.a4-month-on .a4-month-label sup { color:#8f3a5b; }
+.a4-month-star { color:#fff3e5; position:absolute; top:3px; left:50%; transform:translateX(-50%); font-size:clamp(8px,2.7cqw,14px); }
+.a4-plot-legend { display:flex; align-items:flex-start; gap:5px; font-size:clamp(10px,2.9cqw,12px); line-height:1.35; color:var(--muted,#b9aebe); }
+.a4-partial-key { flex:0 0 10px; height:10px; border-radius:2px; margin-top:2px; border:1px dashed #eb8eaa; background:repeating-linear-gradient(135deg,#9d667c 0 2px,#e6a3b7 2px 5px); }
+@keyframes a4-bar-rise { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+.a4-timeline:not(.a4-still) .a4-month-bar { animation:a4-bar-rise .65s cubic-bezier(.16,1,.3,1) var(--bar-delay) both; }
+
+/* 14: Telegram Android Dark Blue. Color keys from the official darkblue.attheme:
+   https://github.com/TelegramMessenger/Telegram-Android/blob/master/TMessagesProj/src/main/assets/darkblue.attheme
+   actionBarDefault, chat_wallpaper, chat_inBubble, chat_outBubble,
+   chat_messageTextIn/Out, chat_inTimeText, chat_outTimeText,
+   chat_serviceBackground, chat_messagePanelBackground/Hint/Icons.
+   Geometry reference: docs/private-review/joint-04.jpg, item 250 in
+   joint-mapping.json -> ChatExport_2026-12-03/photos/photo_276@30-07-2026_01-04-55.jpg.
+   827x1020 cropped light/custom group-chat screenshot, not a dark private chat.
+   Wallpaper-only crop (472,203)-(827,905), recolored to monochrome alpha.
+   Source ChatAvatarContainer.java: 21dp radius, 18sp bold contact title.
+   The dark private-chat recreation uses no inferred profile or receipt data. */
+.a4-quotes { display:grid; grid-template-rows:minmax(0,410px) auto; align-content:center; justify-items:center; align-items:stretch; gap:clamp(7px,2cqh,13px); padding:0; }
+.a4-chat { width:min(100%,350px); }
+.a4-chat { --tg-toolbar:#242d39; --tg-wall:#151e27; --tg-in:#232e3b; --tg-out:#3e618a; --tg-text:#fafafa; --tg-time-in:#8091a0d9; --tg-time-out:#8fbcdf; --tg-composer:#212d3b; display:grid; grid-template-rows:56px minmax(0,1fr) 48px; min-height:0; min-width:0; height:100%; overflow:hidden; border-radius:12px; border:1px solid #64718155; background:var(--tg-wall); color:var(--tg-text); box-shadow:0 10px 24px #09071060; font-family:Roboto,"Segoe UI",Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+.a4-chat-header { display:flex; align-items:center; gap:0; height:56px; padding:0 4px 0 0; min-width:0; background:var(--tg-toolbar); box-shadow:0 1px 2px #0005; position:relative; z-index:1; color:#fff; }
+.a4-chat-back,.a4-chat-native-icon { display:grid; place-items:center; flex:0 0 48px; height:56px; color:#fff; }
+.a4-chat-back { flex-basis:54px; }
+.a4-chat-more { flex-basis:40px; }
+.a4-chat-avatar { display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; border-radius:50%; background:linear-gradient(145deg,#75c1f0,#397eaf); color:#fff; font-size:20px; font-weight:500; margin:0 11px 0 2px; }
+.a4-chat-contact { flex:1 1 0; min-width:0; display:grid; align-items:center; }
+.a4-chat-contact strong { font-size:18px; font-weight:700; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.a4-chat-wall { position:relative; min-height:0; min-width:0; isolation:isolate; display:grid; grid-template-rows:minmax(0,1fr); background:var(--tg-wall); }
+.a4-chat-wall::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background-image:url('./telegram-wallpaper.png'); background-size:178px 351px; background-repeat:repeat; opacity:.35; }
+.a4-chat-messages { display:flex; flex-direction:column; min-height:0; min-width:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-y; scrollbar-width:thin; scrollbar-color:#71879b80 transparent; padding:8px 11px; gap:5px; }
+.a4-chat-message-group { display:flex; flex-direction:column; min-width:0; flex:none; gap:8px; }
+.a4-chat-message-group:first-child { margin-top:auto; }
+.a4-chat-date { align-self:center; font-size:13px; font-weight:500; line-height:1.2; color:#fff; padding:4px 10px; border-radius:12px; background:#35425182; margin:2px 0 5px; }
+.a4-chat-bubble { position:relative; display:flow-root; align-self:flex-start; max-width:88%; min-width:0; padding:7px 10px 6px; border-radius:14px 14px 14px 4px; background:var(--tg-in); box-shadow:0 1px 1px #0005; font-size:16px; line-height:1.32; color:var(--tg-text); overflow-wrap:anywhere; }
+.a4-chat-bubble::before { content:''; position:absolute; bottom:0; left:-6px; width:10px; height:12px; background:inherit; clip-path:polygon(100% 0,100% 100%,0 100%,55% 78%); }
+.a4-chat-out .a4-chat-bubble { align-self:flex-end; background:var(--tg-out); border-radius:14px 14px 4px 14px; }
+.a4-chat-out .a4-chat-bubble::before { left:auto; right:-6px; transform:scaleX(-1); }
+.a4-chat-grouped { margin-top:-3px; }
+.a4-chat-grouped.a4-chat-in .a4-chat-bubble { border-top-left-radius:5px; }
+.a4-chat-grouped.a4-chat-out .a4-chat-bubble { border-top-right-radius:5px; }
+.a4-chat-continues .a4-chat-bubble::before { display:none; }
+.a4-chat-continues.a4-chat-in .a4-chat-bubble { border-bottom-left-radius:5px; }
+.a4-chat-continues.a4-chat-out .a4-chat-bubble { border-bottom-right-radius:5px; }
+.a4-chat-bubble p { display:inline; margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.a4-chat-time { display:inline-block; float:right; margin:5px 0 0 9px; font-size:11px; line-height:1.15; color:var(--tg-time-in); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.a4-chat-out .a4-chat-time { color:var(--tg-time-out); }
+.a4-chat-empty { margin:auto; padding:12px; text-align:center; font-size:14px; color:#aebdcc; background:var(--tg-in); border-radius:12px; }
+.a4-chat-composer { display:flex; align-items:center; gap:16px; height:48px; padding:0 12px; background:var(--tg-composer); color:#e0f0ff6e; border-top:1px solid #0003; user-select:none; }
+.a4-chat-composer svg { flex:none; }
+.a4-chat-composer span { flex:1 1 0; font-size:16px; min-width:0; color:#dbefff6e; overflow:hidden; white-space:nowrap; }
+.a4-quote-controls { display:flex; justify-content:center; align-items:center; gap:16px; }
+.a4-quote-controls button { display:grid; place-items:center; width:44px; height:44px; flex:none; border:1px solid var(--edge,#ffffff28); border-radius:50%; color:var(--champagne,#f3cf9b); background:var(--surface,#20182d); }
+.a4-chat-pagination { display:grid; gap:3px; text-align:center; color:#f7efe5; font-variant-numeric:tabular-nums; min-width:0; }
+.a4-chat-pagination strong { font-size:13px; letter-spacing:.08em; }
+.a4-chat-pagination small { color:var(--muted,#b9aebe); font-size:10px; overflow-wrap:anywhere; }
+@keyframes a4-note-in { from { opacity:0; } to { opacity:1; } }
+.a4-quotes:not(.a4-still) .a4-chat-messages { animation:a4-note-in .24s ease-out both; }
+
+/* 15: a smoked-glass seal and two satin threads; a separate reading/editing sheet. */
+.a4-letter { display:grid; align-items:stretch; justify-items:stretch; }
+.a4-letter-open { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; padding:clamp(9px,3cqw,18px); width:100%; min-height:0; color:#f7efe5; border:1px solid var(--edge,#ffffff20); border-radius:20px; background:radial-gradient(ellipse at 30% 20%,#3b2e39,#211a2d 52%,#171321 90%); box-shadow:inset 0 1px 0 #f7efe512,0 12px 24px #08061050; }
+.a4-letter-overline { font-size:clamp(9px,3cqw,12px); font-weight:650; letter-spacing:.13em; color:var(--muted,#b9aebe); flex:none; text-align:center; }
+.a4-thread-art { max-width:none; width:100%; height:100%; min-height:0; flex:1 1 0; filter:drop-shadow(3px 6px 5px #0a071160); }
+.a4-thread-seal { transform-origin:140px 141px; filter:drop-shadow(2px 5px 5px #09061080); }
+.a4-thread-path { stroke-dasharray:1; stroke-dashoffset:0; filter:drop-shadow(1px 3px 2px #0007); }
+.a4-letter:not(.a4-still) .a4-thread-path { animation:a4-thread-draw 1.6s cubic-bezier(.25,.7,.25,1) both; }
+.a4-letter:not(.a4-still) .a4-thread-lilac { animation-delay:.16s; }
+.a4-letter:not(.a4-still) .a4-thread-seal { animation:a4-seal-in .75s .9s both; }
+.a4-letter:not(.a4-still) .a4-thread-spark { animation:a4-note-in .7s 1.3s both; }
+@keyframes a4-thread-draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes a4-seal-in { from { opacity:0;transform:scale(.88); } to { opacity:1;transform:none; } }
+.a4-letter-action { display:inline-flex; align-items:center; justify-content:center; gap:9px; flex:none; min-height:44px; background:var(--champagne,#f3cf9b); color:#171321; font-size:13px; font-weight:750; padding:10px 18px; border-radius:40px; margin-bottom:4px; box-shadow:inset 0 1px 0 #fff8,0 4px 10px #0004; }
+.a4-letter-sheet { position:relative; overflow:hidden; padding:clamp(13px,5cqw,25px); gap:clamp(7px,2cqh,14px); background:linear-gradient(145deg,#302539,#20182d 60%,#171321); color:#f7efe5; border:1px solid var(--edge,#ffffff20); border-radius:18px; box-shadow:inset 0 0 0 4px #f7efe508,0 8px 25px #0a071140; display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; min-height:0; }
+.a4-letter-label { display:flex; align-items:center; justify-content:space-between; gap:5px; font-weight:700; letter-spacing:.09em; font-size:clamp(9px,2.8cqw,12px); color:var(--champagne,#f3cf9b); border-bottom:1px solid var(--edge,#ffffff20); padding-bottom:7px; }
+.a4-draft-tag { border:1px solid var(--edge,#ffffff20); border-radius:20px; padding:3px 6px; font-size:8px; letter-spacing:.07em; color:var(--muted,#b9aebe); }
+.a4-letter-salutation { font-family:Georgia,"Times New Roman",serif; font-size:clamp(23px,9cqw,41px); font-style:italic; color:var(--champagne,#f3cf9b); display:flex; justify-content:space-between; align-items:center; }
+.a4-letter-reader { overflow:auto; min-height:0; font-family:Georgia,"Times New Roman",serif; font-size:clamp(15px,5.6cqw,24px); line-height:1.46; color:#f7efe5; scrollbar-width:thin; scrollbar-color:#b8a2ff55 transparent; overflow-wrap:anywhere; }
+.a4-letter-reader p { margin:0 0 .8em; white-space:pre-wrap; }
+.a4-letter-reader p:last-child { margin-bottom:0; }
+.a4-letter:not(.a4-still) .a4-letter-reader p { animation:a4-reader-in .6s var(--paragraph-delay) ease-out both; }
+@keyframes a4-reader-in { from { opacity:0;transform:translateY(4px); } to { opacity:1;transform:none; } }
+.a4-letter-bottom { display:flex; align-items:center; justify-content:space-between; gap:7px; border-top:1px solid var(--edge,#ffffff20); padding-top:7px; min-width:0; }
+.a4-letter-bottom>span { font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:clamp(11px,3.8cqw,16px); line-height:1.2; color:var(--muted,#b9aebe); }
+.a4-letter-bottom button { display:flex; align-items:center; gap:5px; min-height:44px; font-size:clamp(10px,3.3cqw,13px); flex:none; white-space:nowrap; color:#171321; background:var(--champagne,#f3cf9b); border:1px solid #fff2d640; padding:8px 12px; border-radius:30px; }
+.a4-letter-edit .a4-letter-bottom>span { font-family:inherit; font-style:normal; font-size:10px; }
+.a4-letter-sheet textarea { box-sizing:border-box; width:100%; min-height:0; height:100%; padding:8px; resize:none; font-family:Georgia,"Times New Roman",serif; font-size:clamp(14px,5.2cqw,20px); line-height:1.5; color:#f7efe5; background:#171321; border:1px solid var(--edge,#ffffff20); border-radius:8px; }
+
+/* 16: single authoritative canvas, preview is the actual exported PNG. */
+.a4-postcard { position:relative; display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); place-items:center; padding:0; gap:0; overflow:visible; background:transparent; border:0; border-radius:0; box-shadow:none; }
+.a4-postcard canvas { display:block; width:min(100%,75cqh); height:auto; max-width:100%; max-height:100%; aspect-ratio:3/4; object-fit:contain; border-radius:clamp(10px,4cqw,24px); box-shadow:0 12px 30px #08061066; visibility:hidden; }
+.a4-card-ready canvas { visibility:visible; }
+.a4-card-loading { position:absolute; color:var(--muted,#b9aebe); font-size:12px; }
+.a4-final-actions { display:grid; gap:4px; width:100%; }
+.a4-final-buttons { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px; }
+.act-four .a4-final-buttons button { min-width:0; min-height:44px; display:flex; align-items:center; justify-content:center; gap:6px; border-radius:40px; padding:9px 12px; font-size:12px; font-weight:700; white-space:nowrap; }
+.act-four .a4-final-buttons .a4-save { background:var(--champagne,#f3cf9b); color:#171321; border:1px solid #fff3e545; }
+.act-four .a4-final-buttons .a4-restart { background:var(--surface,#20182d); color:#f7efe5; border:1px solid var(--edge,#ffffff20); }
+.a4-save-status { min-height:12px; color:var(--muted,#b9aebe); font-size:10px; }
+@media (max-width:350px), (max-height:690px) {
+  .a4-timeline { padding:10px 7px; }
+  .a4-month-summary strong { font-size:42px; }
+  .a4-month-summary .a4-peak { max-width:45%; font-size:9px; }
+  .a4-month-track { padding:0 1px; }
+  .a4-month-columns { gap:1px; }
+  .a4-quotes { gap:6px; }
+  .a4-chat-header { padding-right:2px; }
+  .a4-chat-back { flex-basis:44px; }
+  .a4-chat-native-icon { flex-basis:40px; }
+  .a4-chat-more { flex-basis:32px; }
+  .a4-chat-avatar { margin-right:8px; }
+  .a4-chat-composer { gap:12px; }
+  .a4-chat-messages { padding:7px 9px; }
+  .a4-chat-bubble { font-size:15px; padding:6px 9px; }
+  .a4-letter-sheet { padding:13px; }
+  .a4-letter-reader { font-size:16px; }
+  .a4-letter-bottom button { font-size:10px; }
+  .act-four .a4-final-buttons button { padding:8px; font-size:11px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .act-four *, .act-four *::before,.act-four *::after { animation:none !important; transition:none !important; }
+}
+

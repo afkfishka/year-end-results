@@ -1,0 +1,68 @@
+/* Midnight atelier: restrained materials, a warm key light, and bounded hero art. */
+.act-one .a1-stage{position:relative;min-width:0;min-height:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;container-type:size;color:var(--scene-ink,#f7efe5)}
+.act-one .a1-full-svg,.act-one .a1-letter-art{display:block;width:100%;height:100%;min-height:0;max-width:100%;object-fit:contain;overflow:visible}
+.act-one .a1-letter-stage{gap:clamp(10px,3cqh,20px);padding:4px 5px 12px;box-sizing:border-box}
+.act-one .a1-letter-hit{display:block;width:100%;max-width:520px;flex:1 1 0;min-height:0;border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.act-one .a1-letter-art{max-width:520px}
+.act-one .a1-envelope-assembly{transform-origin:180px 175px;animation:a1-arrive .85s cubic-bezier(.16,1,.3,1) both}
+.act-one .a1-open-flap{opacity:0;transform-origin:180px 121px;transform:scaleY(0);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.act-one .a1-letter-sheet{opacity:0;transform:translateY(12px);transition:transform .72s cubic-bezier(.16,1,.3,1),opacity .22s}
+.act-one .a1-closed-flap,.act-one .a1-letter-seal{transition:opacity .28s,transform .4s;transform-origin:180px 121px}
+.act-one .a1-opened .a1-open-flap{opacity:1;transform:scaleY(1)}
+.act-one .a1-opened .a1-letter-sheet{opacity:1;transform:translateY(-74px);transition-delay:.12s}
+.act-one .a1-opened .a1-closed-flap,.act-one .a1-opened .a1-letter-seal{opacity:0;transform:scaleY(.08)}
+.act-one .a1-letter-button{position:relative;flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 24px;min-height:44px;max-width:100%;border:1px solid var(--edge,#ffffff20);border-radius:18px;background:linear-gradient(135deg,#f3cf9b,#c6a37c);color:#20182d;font:inherit;font-weight:750;font-size:clamp(13px,3.8cqw,17px);cursor:pointer;box-shadow:0 8px 26px #09060f50,inset 0 1px #fff7db80;transition:transform .2s,filter .2s}
+.act-one .a1-letter-button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.act-one .a1-letter-button:active{transform:translateY(1px)}
+.act-one .a1-letter-hit:focus-visible,.act-one .a1-letter-button:focus-visible,.act-one .a1-voice-card:focus-visible{outline:2px solid var(--champagne,#f3cf9b);outline-offset:3px}
+.act-one .a1-year-stage{padding:4px;box-sizing:border-box;gap:clamp(8px,2.4cqh,16px)}
+.act-one .a1-year-hero{flex:1 1 0;min-height:0;width:100%;max-width:520px}
+.act-one .a1-year-stage .a1-full-svg{max-width:520px}
+.act-one .a1-year-stats{flex:none;width:min(100%,480px);display:grid;gap:clamp(9px,2.5cqh,15px);padding-bottom:clamp(5px,1.7cqh,10px)}
+.act-one .a1-year-coverage{padding:clamp(10px,3cqh,17px) clamp(10px,4cqw,20px);background:linear-gradient(140deg,#ffffff0c,var(--surface,#21192e));color:var(--scene-ink,#f7efe5);border:1px solid var(--edge,#ffffff20);border-radius:18px;box-shadow:0 8px 24px #09060f4d,inset 0 1px #ffffff12}
+.act-one .a1-year-coverage-line{display:flex;align-items:center;gap:clamp(9px,4cqw,18px)}
+.act-one .a1-year-coverage-line strong{font:800 clamp(34px,15cqw,62px)/1 Onest,sans-serif;letter-spacing:-.03em;color:var(--champagne,#f3cf9b);font-variant-numeric:tabular-nums}
+.act-one .a1-year-coverage-line>span{font-size:clamp(12px,4cqw,17px);font-weight:600;line-height:1.2}
+.act-one .a1-year-meter{height:5px;margin-top:12px;border-radius:10px;background:#ffffff16;overflow:hidden}
+.act-one .a1-year-meter span{display:block;height:100%;background:linear-gradient(90deg,#b8a2ff,#f3cf9b);border-radius:10px;transform-origin:left;animation:a1-meter 1s .25s backwards}
+.act-one .a1-year-streak{display:flex;align-items:center;gap:clamp(7px,2.8cqw,13px);padding:4px 8px;color:var(--scene-ink,#f7efe5)}
+.act-one .a1-year-streak>span:first-child{color:var(--champagne,#f3cf9b);font-size:clamp(17px,7cqw,28px)}
+.act-one .a1-year-streak strong{font:800 clamp(23px,9cqw,36px)/1 Onest,sans-serif;letter-spacing:-.02em;color:var(--lavender,#b8a2ff)}
+.act-one .a1-year-streak>span:last-child{font-size:clamp(11px,3.8cqw,16px);font-weight:550;line-height:1.25;color:var(--muted,#c6b7cd)}
+.act-one .a1-year-plate{transform-origin:180px 125px;animation:a1-arrive .8s cubic-bezier(.16,1,.3,1) both}
+.act-one .a1-messages-stage{padding:5px;box-sizing:border-box}
+.act-one .a1-message-sculpture{width:min(100%,500px);aspect-ratio:360/310;max-height:100%;position:relative;container-type:inline-size}
+.act-one .a1-message-glass{width:100%;height:100%;display:block;position:absolute;inset:0;overflow:visible}
+.act-one .a1-glass-back{animation:a1-glass-in .75s cubic-bezier(.16,1,.3,1) both;transform-origin:180px 143px}
+.act-one .a1-glass-front{animation:a1-appear .6s .12s both}
+.act-one .a1-message-number{position:absolute;inset:31% 11% 22%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,2cqw,12px);color:var(--scene-ink,#f7efe5);text-align:center;animation:a1-arrive .7s .2s backwards}
+.act-one .a1-number-tag,.act-one .a1-number-sub{font-size:clamp(9px,2.9cqw,13px);letter-spacing:.18em;font-weight:650;color:#d9c7d9;white-space:nowrap}
+.act-one .a1-number{font:800 clamp(36px,17.4cqw,82px)/1 Onest,sans-serif;letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--champagne,#f3cf9b);text-shadow:0 2px 0 #7e6049,0 6px 12px #100a1950}
+.act-one .a1-voices-stage{justify-content:center;gap:clamp(8px,2.5cqh,14px);padding:3px 3px 7px;box-sizing:border-box}
+.act-one .a1-voice-visual{flex:1 1 0;width:100%;min-height:0;max-height:66%;max-width:540px;position:relative;overflow:hidden}
+.act-one .a1-ribbon-view{width:100%;height:100%;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 42% 42%,#b8a2ff14,transparent 68%)}
+.act-one .a1-ribbon-view:before{content:'';position:absolute;left:15%;right:15%;bottom:18%;height:12%;border-radius:50%;background:#050309;filter:blur(14px);opacity:.5}
+.act-one .a1-ribbon-fallback,.act-one .a1-ribbon-canvas{position:absolute;inset:0;transition:opacity .25s ease;pointer-events:none}
+.act-one .a1-ribbon-canvas{opacity:0}
+.act-one .a1-ribbon-canvas canvas{display:block;width:100%;height:100%}
+.act-one .a1-ribbon-webgl .a1-ribbon-fallback{opacity:0}
+.act-one .a1-ribbon-webgl .a1-ribbon-canvas{opacity:1}
+.act-one .a1-ribbon{transition:opacity .25s;animation:a1-appear .65s backwards}
+.act-one .a1-ribbon-second{animation-delay:.15s}
+.act-one .a1-ribbon-muted{opacity:.35}
+.act-one .a1-voice-split{display:flex;width:min(100%,520px);height:5px;flex:none;border-radius:99px;overflow:hidden;background:#ffffff20}
+.act-one .a1-voice-split>span{height:100%}
+.act-one .a1-voice-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,2.6cqw,12px);width:min(100%,520px)}
+.act-one .a1-voice-card{min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(3px,1.3cqh,8px);padding:clamp(10px,2.9cqh,15px) clamp(9px,3cqw,16px);text-align:left;background:linear-gradient(145deg,#ffffff0b,var(--surface,#21192e));border:1px solid var(--edge,#ffffff20);border-radius:18px;color:inherit;cursor:pointer;font:inherit;box-shadow:0 8px 25px #09060f38,inset 0 1px #ffffff0a;transition:background .2s,border-color .2s}
+.act-one .a1-voice-card:hover,.act-one .a1-voice-selected{border-color:var(--a1-voice);background:linear-gradient(145deg,#ffffff18,var(--surface,#21192e))}
+.act-one .a1-voice-name{max-width:100%;font-size:clamp(11px,3.5cqw,15px);font-weight:600;line-height:1.15;display:flex;gap:6px;align-items:center;overflow-wrap:anywhere}
+.act-one .a1-voice-name>span{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--a1-voice)}
+.act-one .a1-voice-card strong{font:800 clamp(20px,7.8cqw,36px)/1.04 Onest,sans-serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--a1-voice);white-space:nowrap}
+.act-one .a1-voice-card small{font-size:clamp(10px,3.2cqw,14px);line-height:1.25;color:var(--muted,#c6b7cd)}
+@keyframes a1-appear{from{opacity:0}to{opacity:1}}
+@keyframes a1-arrive{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes a1-glass-in{from{opacity:0;transform:rotate(3deg) translateY(20px)}to{opacity:1;transform:rotate(10deg)}}
+@keyframes a1-meter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.act-one .a1-static *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.act-one .a1-stage *{animation:none!important;transition:none!important}}
+

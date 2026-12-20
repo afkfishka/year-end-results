@@ -1,0 +1,19 @@
+# Local Telegram export and generated private content
+/ChatExport_*/
+/Desktop 2026.12.03 - 14.08.13.01.mp4
+/docs/
+/scripts/
+/site/src/data/recap.generated.json
+/site/public/assets/curated-media/
+/site/node_modules/
+/site/dist/
+/site/.chrome-review/
+/site/.critic*/
+/site/.qa*/
+/site/mobile-review.png
+/site/tsconfig.tsbuildinfo
+**/__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example

@@ -1,0 +1,437 @@
+{
+    "year":  2026,
+    "startDate":  "2026-01-01",
+    "endDate":  "2026-12-03",
+    "period":  {
+                   "start":  "2026-01-01",
+                   "end":  "2026-12-03",
+                   "label":  "1 января — 3 декабря 2026 (демо)",
+                   "timezone":  "UTC",
+                   "completeExport":  false,
+                   "elapsedDays":  337
+               },
+    "totalMessages":  12480,
+    "participants":  [
+                         {
+                             "id":  "p1",
+                             "name":  "Алекс",
+                             "label":  "Алекс",
+                             "count":  7000,
+                             "phrases":  [
+                                             {
+                                                 "count":  54,
+                                                 "label":  "привет"
+                                             },
+                                             {
+                                                 "count":  45,
+                                                 "label":  "да"
+                                             },
+                                             {
+                                                 "count":  32,
+                                                 "label":  "класс"
+                                             }
+                                         ],
+                             "words":  [
+                                           {
+                                               "label":  "прогулка",
+                                               "word":  "прогулка",
+                                               "count":  150
+                                           },
+                                           {
+                                               "label":  "встреча",
+                                               "word":  "встреча",
+                                               "count":  120
+                                           },
+                                           {
+                                               "label":  "музыка",
+                                               "word":  "музыка",
+                                               "count":  90
+                                           }
+                                       ]
+                         },
+                         {
+                             "id":  "p2",
+                             "name":  "Саша",
+                             "label":  "Саша",
+                             "count":  5480,
+                             "phrases":  [
+                                             {
+                                                 "count":  54,
+                                                 "label":  "привет"
+                                             },
+                                             {
+                                                 "count":  45,
+                                                 "label":  "да"
+                                             },
+                                             {
+                                                 "count":  32,
+                                                 "label":  "класс"
+                                             }
+                                         ],
+                             "words":  [
+                                           {
+                                               "label":  "прогулка",
+                                               "word":  "прогулка",
+                                               "count":  150
+                                           },
+                                           {
+                                               "label":  "встреча",
+                                               "word":  "встреча",
+                                               "count":  120
+                                           },
+                                           {
+                                               "label":  "музыка",
+                                               "word":  "музыка",
+                                               "count":  90
+                                           }
+                                       ]
+                         }
+                     ],
+    "activeDays":  300,
+    "longestStreak":  45,
+    "streak":  45,
+    "hours":  [
+                  260,
+                  260,
+                  260,
+                  260,
+                  260,
+                  260,
+                  260,
+                  260,
+                  260,
+                  520,
+                  520,
+                  520,
+                  520,
+                  520,
+                  520,
+                  520,
+                  520,
+                  520,
+                  520,
+                  520,
+                  520,
+                  520,
+                  520,
+                  520
+              ],
+    "peakHour":  20,
+    "peakDay":  {
+                    "count":  180,
+                    "date":  "2026-07-12"
+                },
+    "phrases":  [
+                    {
+                        "count":  120,
+                        "label":  "привет"
+                    },
+                    {
+                        "count":  88,
+                        "label":  "класс"
+                    },
+                    {
+                        "count":  76,
+                        "label":  "спасибо"
+                    }
+                ],
+    "words":  [
+                  {
+                      "label":  "прогулка",
+                      "word":  "прогулка",
+                      "count":  260
+                  },
+                  {
+                      "label":  "встреча",
+                      "word":  "встреча",
+                      "count":  200
+                  },
+                  {
+                      "label":  "музыка",
+                      "word":  "музыка",
+                      "count":  150
+                  }
+              ],
+    "participantWords":  [
+                             {
+                                 "name":  "Алекс",
+                                 "id":  "p1",
+                                 "words":  [
+                                               {
+                                                   "label":  "прогулка",
+                                                   "word":  "прогулка",
+                                                   "count":  150
+                                               },
+                                               {
+                                                   "label":  "встреча",
+                                                   "word":  "встреча",
+                                                   "count":  120
+                                               },
+                                               {
+                                                   "label":  "музыка",
+                                                   "word":  "музыка",
+                                                   "count":  90
+                                               }
+                                           ]
+                             },
+                             {
+                                 "name":  "Саша",
+                                 "id":  "p2",
+                                 "words":  [
+                                               {
+                                                   "label":  "прогулка",
+                                                   "word":  "прогулка",
+                                                   "count":  150
+                                               },
+                                               {
+                                                   "label":  "встреча",
+                                                   "word":  "встреча",
+                                                   "count":  120
+                                               },
+                                               {
+                                                   "label":  "музыка",
+                                                   "word":  "музыка",
+                                                   "count":  90
+                                               }
+                                           ]
+                             }
+                         ],
+    "emojis":  [
+                   {
+                       "label":  "😊",
+                       "emoji":  "😊",
+                       "count":  900
+                   },
+                   {
+                       "label":  "❤️",
+                       "emoji":  "❤️",
+                       "count":  500
+                   },
+                   {
+                       "label":  "✨",
+                       "emoji":  "✨",
+                       "count":  320
+                   }
+               ],
+    "reactions":  [
+                      {
+                          "label":  "❤️",
+                          "emoji":  "❤️",
+                          "count":  800
+                      },
+                      {
+                          "label":  "😊",
+                          "emoji":  "😊",
+                          "count":  500
+                      },
+                      {
+                          "label":  "👍",
+                          "emoji":  "👍",
+                          "count":  300
+                      }
+                  ],
+    "customReactionCount":  0,
+    "stickers":  {
+                     "count":  120,
+                     "distinct":  25,
+                     "top":  [
+                                 {
+                                     "id":  "sample-sticker",
+                                     "label":  "Пример стикера",
+                                     "src":  "",
+                                     "emoji":  "😊",
+                                     "kind":  "sticker",
+                                     "count":  20
+                                 }
+                             ]
+                 },
+    "circles":  {
+                    "count":  90,
+                    "durationSeconds":  2000,
+                    "seconds":  2000,
+                    "durationKnownCount":  90,
+                    "items":  [
+
+                              ],
+                    "clips":  [
+
+                              ],
+                    "all":  [
+
+                            ]
+                },
+    "media":  {
+                  "photos":  200,
+                  "videos":  60,
+                  "voices":  0,
+                  "voice":  0,
+                  "voiceSeconds":  0,
+                  "items":  [
+
+                            ],
+                  "photosSelected":  [
+
+                                     ]
+              },
+    "months":  [
+                   {
+                       "future":  false,
+                       "count":  1040,
+                       "month":  1,
+                       "name":  "Январь",
+                       "messages":  1040,
+                       "partial":  false,
+                       "label":  "Январь",
+                       "activeDays":  25
+                   },
+                   {
+                       "future":  false,
+                       "count":  1040,
+                       "month":  2,
+                       "name":  "Февраль",
+                       "messages":  1040,
+                       "partial":  false,
+                       "label":  "Февраль",
+                       "activeDays":  25
+                   },
+                   {
+                       "future":  false,
+                       "count":  1040,
+                       "month":  3,
+                       "name":  "Март",
+                       "messages":  1040,
+                       "partial":  false,
+                       "label":  "Март",
+                       "activeDays":  25
+                   },
+                   {
+                       "future":  false,
+                       "count":  1040,
+                       "month":  4,
+                       "name":  "Апрель",
+                       "messages":  1040,
+                       "partial":  false,
+                       "label":  "Апрель",
+                       "activeDays":  25
+                   },
+                   {
+                       "future":  false,
+                       "count":  1040,
+                       "month":  5,
+                       "name":  "Май",
+                       "messages":  1040,
+                       "partial":  false,
+                       "label":  "Май",
+                       "activeDays":  25
+                   },
+                   {
+                       "future":  false,
+                       "count":  1040,
+                       "month":  6,
+                       "name":  "Июнь",
+                       "messages":  1040,
+                       "partial":  false,
+                       "label":  "Июнь",
+                       "activeDays":  25
+                   },
+                   {
+                       "future":  false,
+                       "count":  1040,
+                       "month":  7,
+                       "name":  "Июль",
+                       "messages":  1040,
+                       "partial":  false,
+                       "label":  "Июль",
+                       "activeDays":  25
+                   },
+                   {
+                       "future":  false,
+                       "count":  1040,
+                       "month":  8,
+                       "name":  "Август",
+                       "messages":  1040,
+                       "partial":  false,
+                       "label":  "Август",
+                       "activeDays":  25
+                   },
+                   {
+                       "future":  false,
+                       "count":  1040,
+                       "month":  9,
+                       "name":  "Сентябрь",
+                       "messages":  1040,
+                       "partial":  false,
+                       "label":  "Сентябрь",
+                       "activeDays":  25
+                   },
+                   {
+                       "future":  false,
+                       "count":  1040,
+                       "month":  10,
+                       "name":  "Октябрь",
+                       "messages":  1040,
+                       "partial":  false,
+                       "label":  "Октябрь",
+                       "activeDays":  25
+                   },
+                   {
+                       "future":  false,
+                       "count":  1040,
+                       "month":  11,
+                       "name":  "Ноябрь",
+                       "messages":  1040,
+                       "partial":  false,
+                       "label":  "Ноябрь",
+                       "activeDays":  25
+                   },
+                   {
+                       "future":  false,
+                       "count":  1040,
+                       "month":  12,
+                       "name":  "Декабрь",
+                       "messages":  1040,
+                       "partial":  true,
+                       "label":  "Декабрь",
+                       "activeDays":  25
+                   }
+               ],
+    "quiz":  {
+                 "explanation":  "Это демонстрационные данные.",
+                 "correct":  0,
+                 "question":  "Какой месяц запомнился больше всего?",
+                 "answerIndex":  0,
+                 "options":  [
+                                 "Июль",
+                                 "Март",
+                                 "Ноябрь"
+                             ]
+             },
+    "quotes":  [
+                   {
+                       "author":  "Алекс",
+                       "text":  "Этот год получился интересным!",
+                       "participantId":  "p1",
+                       "date":  "2026-01-05",
+                       "time":  "10:00",
+                       "messages":  [
+                                        {
+                                            "date":  "2026-01-05",
+                                            "time":  "10:00",
+                                            "participantId":  "p1",
+                                            "author":  "Алекс",
+                                            "text":  "Этот год получился интересным!"
+                                        }
+                                    ]
+                   }
+               ],
+    "letter":  null,
+    "finalPhoto":  null,
+    "coverage":  {
+                     "lastMessage":  "2026-12-03T10:00:00",
+                     "excludedMessages":  0,
+                     "quoteReviewNote":  "Вымышленный текст",
+                     "wordMethod":  "Вымышленные демонстрационные значения",
+                     "firstMessage":  "2026-01-01T10:00:00",
+                     "mediaReviewNote":  "Демо без личных медиа"
+                 }
+}
